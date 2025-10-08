@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Herramienta de Trabajo</title>
+<style>
+:root{
+    --accent:#0b84ff;
+    --accent2:#FF7F50;
+    --bg:#0f1720;
+    --card:#071827;
+    --text:#e6eef8;
+    --muted:#98a0b3;
+    --border:#0b4b8f;
+}
+
+body {
+    margin:0;
+    font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+    background:linear-gradient(180deg,#071026 0%,#071827 60%);
+    color:var(--text);
+}
+
+.container{
+    max-width:980px;
+    margin:28px auto;
+    padding:22px;
+}
+
+.header{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo{
+    width:50px;
+    height:50px;
+    border-radius:15px;
+    background:linear-gradient(135deg,var(--accent),#FFD700);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    color:#FFD700;
+    box-shadow:0 6px 30px rgba(4,12,30,0.6);
+    border: 2px solid var(--accent);
+}
+
+h1{margin:0;font-size:20px;}
+.small{font-size:13px;color:var(--muted);}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 360px;
+    gap:20px;
+    margin-top:18px;
+}
+
+.card{
+    background:rgba(255,255,255,0.03);
+    padding:20px;
+    border-radius:16px;
+    border:2px solid rgba(255,255,255,0.08);
+    box-shadow:0 8px 25px rgba(0,0,0,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover{
+    transform: translateY(-4px);
+    box-shadow:0 12px 30px rgba(0,0,0,0.5);
+}
+
+.links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:12px;
+}
+
+.link-btn{
+    background:linear-gradient(90deg,var(--accent2),var(--accent));
+    padding:12px 15px;
+    border-radius:50px;
+    border:2px solid rgba(255,255,255,0.1);
+    cursor:pointer;
+    color:#fff;
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:0.2s;
+}
+
+.link-btn:hover{
+    opacity:0.85;
+    transform: translateY(-2px);
+}
+
+.calc{display:flex;flex-direction:column;gap:10px;}
+.display{
+    height:88px;
+    border-radius:14px;
+    padding:10px 12px;
+    background:#071c2a;
+    color:var(--text);
+    font-size:18px;
+    border:5px solid var(--border);
+}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.key{
+    padding:14px;
+    border-radius:10px;
+    background:#091827;
+    border:2px solid rgba(255,255,255,0.05);
+    cursor:pointer;
+    text-align:center;
+    transition:0.15s;
+}
+.key:hover{opacity:0.85; transform: translateY(-2px);}
+
+.notes{
+    width:100%;
+    height:300px;
+    background:#071c2a;
+    border:2px solid var(--border);
+    border-radius:12px;
+    padding:12px;
+    color:var(--text);
+    font-size:15px;
+    resize:none;
+}
+
+.tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:8px;
+    flex-wrap:wrap;
+}
+
+.tab-btn{
+    padding:6px 12px;
+    background:#091827;
+    border-radius:10px;
+    border:2px solid rgba(255,255,255,0.05);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:4px;
+    transition:0.15s;
+}
+
+.tab-btn.active{
+    background:var(--accent);
+    color:#012;
+    border-color:#FFD700;
+}
+
+.tab-btn span{
+    cursor:pointer; font-weight:bold; color:#ff5c5c;
+}
+
+.clock-display{
+    font-size:20px;
+    margin-top:6px;
+    padding:8px 12px;
+    background:rgba(0,0,0,0.2);
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.05);
+    text-align:center;
+}
+
+#task-list{
+    list-style:none;
+    padding-left:0;
+    margin-top:6px;
+}
+
+#task-list li{
+    display:flex;
+    justify-content:space-between;
+    background:rgba(255,255,255,0.05);
+    margin:4px 0;
+    padding:8px 10px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.15s;
+}
+#task-list li:hover{
+    background:rgba(255,255,255,0.08);
+}
+
+@media(max-width:900px){.grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">W</div>
+        <div>
+            <h1>Herramienta de Trabajo</h1>
+            <div class="small">Accesos rápidos • Calculadora • Bloc de notas • Reloj • Tareas • Pomodoro</div>
+        </div>
+        <button id="toggle-theme" class="link-btn">Modo Claro/Oscuro</button>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="small">Accesos rápidos</div>
+            <div class="links">
+                <button class="link-btn" onclick="openInNew('https://chat.openai.com/')">ChatGPT</button>
+                <button class="link-btn" onclick="openInNew('https://gemini.google.com/')">Gemini</button>
+                <button class="link-btn" onclick="openInNew('https://deepseek.com/')">DeepSeek</button>
+                <button class="link-btn" onclick="openInNew('https://www.google.com/')">Google</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="small">Bloc de notas</div>
+            <div class="tabs" id="tabs"></div>
+            <textarea id="notes" class="notes" placeholder="Escribe aquí tus apuntes..."></textarea>
+            <div style="margin-top:6px; display:flex; gap:6px">
+                <button class="link-btn" onclick="addTab()">Nueva hoja</button>
+                <button class="link-btn" onclick="deleteTab()">Borrar hoja</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="small">Calculadora rápida</div>
+            <div class="calc">
+                <input id="display" class="display" readonly />
+                <div class="pad">
+                    <div class="key" onclick="press('7')">7</div>
+                    <div class="key" onclick="press('8')">8</div>
+                    <div class="key" onclick="press('9')">9</div>
+                    <div class="key" onclick="press('/')">÷</div>
+                    <div class="key" onclick="press('4')">4</div>
+                    <div class="key" onclick="press('5')">5</div>
+                    <div class="key" onclick="press('6')">6</div>
+                    <div class="key" onclick="press('*')">×</div>
+                    <div class="key" onclick="press('1')">1</div>
+                    <div class="key" onclick="press('2')">2</div>
+                    <div class="key" onclick="press('3')">3</div>
+                    <div class="key" onclick="press('-')">−</div>
+                    <div class="key" onclick="press('0')">0</div>
+                    <div class="key" onclick="press('.')">.</div>
+                    <div class="key" onclick="calcResult()">=</div>
+                    <div class="key" onclick="press('+')">+</div>
+                    <div class="key" style="grid-column:span 2" onclick="clearAll()">C</div>
+                    <div class="key" onclick="back()">⌫</div>
+                    <div class="key" onclick="percent()">%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="small">Reloj y Fecha</div>
+            <div id="time" class="clock-display"></div>
+            <div id="date" class="clock-display"></div>
+        </div>
+
+        <div class="card">
+            <div class="small">Lista de Tareas</div>
+            <input type="text" id="task-input" placeholder="Nueva tarea">
+            <button class="link-btn" onclick="addTask()">Agregar</button>
+            <ul id="task-list"></ul>
+        </div>
+
+        <div class="card">
+            <div class="small">Temporizador / Pomodoro</div>
+            <input type="number" id="pomodoro-minutes" placeholder="Minutos" min="1">
+            <button class="link-btn" onclick="startPomodoro()">Iniciar</button>
+            <button class="link-btn" onclick="resetPomodoro()">Reset</button>
+            <div id="pomodoro-display" class="clock-display">00:00</div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Accesos rápidos
+function openInNew(url){window.open(url,'_blank');}
+
+// Tema claro/oscuro
+document.getElementById('toggle-theme').addEventListener('click',()=>{
+    document.body.classList.toggle('light-theme');
+    if(document.body.classList.contains('light-theme')){
+        document.body.style.background = "linear-gradient(180deg,#e6eef8 0%,#c0c6d6 60%)";
+        document.body.style.color = "#222";
+    } else {
+        document.body.style.background = "linear-gradient(180deg,#071026 0%,#071827 60%)";
+        document.body.style.color = "#e6eef8";
+    }
+});
+
+// Bloc de notas
+const notesArea = document.getElementById('notes');
+const tabsContainer = document.getElementById('tabs');
+let tabs = JSON.parse(localStorage.getItem('noteTabs') || '[]');
+let activeTab = 0;
+
+function saveTabs(){ localStorage.setItem('noteTabs', JSON.stringify(tabs)); }
+function renderTabs(){
+    tabsContainer.innerHTML='';
+    tabs.forEach((tab,i)=>{
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (i===activeTab?' active':'');
+        btn.innerHTML = tab.name + ' <span onclick="event.stopPropagation(); deleteTab('+i+')">×</span>';
+        btn.onclick = ()=>{ switchTab(i); };
+        tabsContainer.appendChild(btn);
+    });
+    if(tabs[activeTab]) notesArea.value = tabs[activeTab].content;
+}
+
+function switchTab(i){
+    tabs[activeTab].content = notesArea.value;
+    activeTab = i;
+    renderTabs();
+    saveTabs();
+}
+
+function addTab(){
+    tabs.push({name:'Hoja '+(tabs.length+1), content:''});
+    activeTab = tabs.length-1;
+    renderTabs();
+    saveTabs();
+}
+
+function deleteTab(i){
+    if(i===undefined) i=activeTab;
+    if(tabs.length<=1){ alert('No puedes borrar la última hoja'); return; }
+    tabs.splice(i,1);
+    if(activeTab>=tabs.length) activeTab = tabs.length-1;
+    renderTabs();
+    saveTabs();
+}
+
+notesArea.addEventListener('input',()=>{
+    if(tabs[activeTab]){
+        tabs[activeTab].content = notesArea.value;
+        saveTabs();
+    }
+});
+
+if(tabs.length===0) addTab();
+else renderTabs();
+
+// Calculadora
+const display = document.getElementById('display');
+function press(ch){ display.value = (display.value||'') + ch; }
+function clearAll(){ display.value=''; }
+function back(){ display.value = (display.value||'').slice(0,-1); }
+function percent(){ try{ display.value = String(eval((display.value||'0')+'/100')); }catch{display.value='Error';} }
+function calcResult(){
+    try{
+        if(!/^[0-9+\-*/(). %]+$/.test(display.value)) { display.value='Error'; return; }
+        display.value = String(eval(display.value));
+    }catch{display.value='Error';}
+}
+window.addEventListener('keydown',(e)=>{
+    if(e.key==='Escape') clearAll();
+    if((/^[0-9+\-*/().%]$/).test(e.key)) press(e.key);
+    if(e.key==='Enter') calcResult();
+});
+
+// Reloj
+function updateClock(){
+    const now = new Date();
+    document.getElementById('time').textContent = now.toLocaleTimeString();
+    document.getElementById('date').textContent = now.toLocaleDateString();
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// Lista de tareas
+const taskInput = document.getElementById('task-input');
+const taskList = document.getElementById('task-list');
+let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+function saveTasks(){ localStorage.setItem('tasks', JSON.stringify(tasks)); }
+function renderTasks(){
+    taskList.innerHTML='';
+    tasks.forEach((t,i)=>{
+        let li=document.createElement('li');
+        li.textContent=t;
+        const delBtn=document.createElement('button');
+        delBtn.textContent='X';
+        delBtn.onclick=()=>{
+            tasks.splice(i,1); saveTasks(); renderTasks();
+        };
+        li.appendChild(delBtn);
+        taskList.appendChild(li);
+    });
+}
+function addTask(){
+    if(taskInput.value.trim()!==''){
+        tasks.push(taskInput.value.trim());
+        taskInput.value='';
+        saveTasks();
+        renderTasks();
+    }
+}
+renderTasks();
+
+// Pomodoro
+let pomodoroInterval;
+function startPomodoro(){
+    let min = parseInt(document.getElementById('pomodoro-minutes').value);
+    if(isNaN(min)||min<=0) return;
+    let time=min*60;
+    clearInterval(pomodoroInterval);
+    pomodoroInterval = setInterval(()=>{
+        let m=Math.floor(time/60);
+        let s=time%60;
+        document.getElementById('pomodoro-display').textContent=
+            `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        time--;
+        if(time<0) clearInterval(pomodoroInterval);
+    },1000);
+}
+function resetPomodoro(){ clearInterval(pomodoroInterval); document.getElementById('pomodoro-display').textContent='00:00'; }
+</script>
+</body>
+</html>
